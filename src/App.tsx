@@ -19,7 +19,12 @@ function PrivacySection() {
     <div className="wrap section split">
       <div className="section-copy">
         <h2>Your face.<br />Your story.<br /><em>Your choice.</em></h2>
-        <a className="text-link" href="/privacy">Read our Privacy Policy <ArrowUpRight size={16} /></a>
+        <nav className="trust-links" aria-label="Privacy and support">
+          <a className="text-link" href="/privacy">Read our Privacy Policy <ArrowUpRight size={16} /></a>
+          <a href="/overview">Overview</a>
+          <a href="/terms">Terms</a>
+          <a href="/support">Support</a>
+        </nav>
       </div>
       <dl>
         {privacyRows.map(([Icon, label, text]) => <div className="privacy-row" key={label}>

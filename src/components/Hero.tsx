@@ -51,9 +51,6 @@ export function Hero() {
           <circle cx="713" cy="563" r="4.5" className="point" />
         </svg>
         <CallPreview hero />
-        <figcaption className="inline-flex items-center gap-2">
-          <span aria-hidden="true" /> Real sample · AI-generated
-        </figcaption>
       </figure>
     </div>
   </section>

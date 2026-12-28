@@ -40,6 +40,7 @@ try {
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width)
     assert.equal(await page.locator('meta[name="apple-itunes-app"]').count(),live?1:0)
     assert.equal(await page.getByRole('button',{name:'Age 50'}).count(),0)
+    assert.equal(await page.locator('.portal figcaption').count(),0)
     await snap('hero')
     for (const area of ['hero','final']) {
       const block=page.locator('#'+area+'-cta')
@@ -170,6 +171,27 @@ try {
       assert.equal(submissions,2)
     }
     assert.deepEqual(await page.evaluate(()=>window.shifts),[],'Unexpected layout shift')
+    for (const path of ['/overview','/privacy','/terms','/support']) {
+      assert.equal(await page.locator('.footer a[href="'+path+'"]').count(),1)
+      const response=await page.goto('http://127.0.0.1:4182'+path)
+      assert.equal(response.status(),200)
+      await page.evaluate(()=>document.fonts.ready)
+      assert.equal(await page.locator('.doc-tabs [aria-current]').getAttribute('href'),path)
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width)
+      if (path==='/privacy'||path==='/terms') {
+        const link=page.locator('.contents a').nth(2)
+        await link.click()
+        await page.locator('.contents a:nth-of-type(3)[aria-current="location"]').waitFor()
+        assert.equal(await page.locator('.chapter').count(),7)
+      }
+      if (path==='/support') {
+        await page.evaluate(()=>{navigator.clipboard.writeText=async text=>{window.copied=text}})
+        await button('Copy email').click()
+        await button('Copied').waitFor()
+        assert.equal(await page.evaluate(()=>window.copied),'bk9761790@gmail.com')
+      }
+      assert.deepEqual(await page.evaluate(()=>window.shifts),[])
+    }
     assert.deepEqual(problems,[])
     console.log(prefix,width,'passed, no page errors')
     await page.close()

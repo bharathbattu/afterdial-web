@@ -2,6 +2,14 @@
 @import "./portal.css";
 @import "./story.css";
 
+.trust-links { display:flex; flex-wrap:wrap; align-items:center; gap:16px; font-size:14px; margin-top:26px; }
+.trust-links .text-link { margin:0; }
+@media(max-width:1100px) {
+  .trust-links { display:grid; grid-template-columns:repeat(3,max-content); gap:12px 22px; }
+  .trust-links .text-link { grid-column:1/-1; justify-self:start; }
+}
+.trust-links a:hover { color:var(--color-focus); }
+
 /* Both faces are preloaded. Avoid a late reflow if either misses first paint. */
 @font-face {
   font-family: Inter;
@@ -73,7 +81,7 @@ button:disabled { cursor:wait; opacity:.67; }
 .brand img,.final-icon { border-radius:23%; }
 .page-header .pill { min-height:45px; padding:0 22px; gap:10px; font-size:14px; }
 .hero { min-height:clamp(680px,calc(100svh - 104px),920px); position:relative;
-  display:grid; grid-template-columns:57% 43%; align-items:center; padding:22px 0 76px; }
+  display:grid; grid-template-columns:57% 43%; align-items:center; padding:22px 0 58px; }
 .hero-copy { position:relative; z-index:1; padding-bottom:32px; }
 .eyebrow { font-size:11px; line-height:1.2; letter-spacing:.18em; text-transform:uppercase;
   color:#465974; font-weight:680; }
@@ -155,7 +163,7 @@ h1 em { font-size:1.17em; letter-spacing:-.041em; line-height:1; }
   .brand { gap:9px; font-size:21px; }
   .brand img { width:35px; height:35px; }
   .page-header .pill { min-height:40px; padding-inline:16px; font-size:13px; gap:7px; }
-  .hero { grid-template-columns:100%; min-height:auto; text-align:center; padding:21px 0 58px; }
+  .hero { grid-template-columns:100%; min-height:auto; text-align:center; padding:21px 0 42px; }
   .hero-copy { padding:0; }
   .eyebrow { font-size:10px; gap:10px; }
   .signal { height:20px; gap:2.5px; }

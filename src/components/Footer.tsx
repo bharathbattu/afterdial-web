@@ -1,4 +1,4 @@
-import { SOCIAL, SUPPORT_EMAIL } from '../config/site'
+import { SOCIAL } from '../config/site'
 import { Brand } from './Shared'
 
 function profileLink(label: string, url: string) {
@@ -14,8 +14,9 @@ export function Footer() {
   return <footer className="wrap footer">
     <Brand />
     <nav className="flex flex-wrap gap-x-7" aria-label="Footer">
+      <a href="/overview">Overview</a>
       <a href="/privacy">Privacy</a><a href="/terms">Terms</a>
-      <a href={'mailto:' + SUPPORT_EMAIL}>Support</a>
+      <a href="/support">Support</a>
       {Object.entries(SOCIAL).map(([label, url]) => profileLink(label, url.trim()))}
     </nav>
     <small>© Afterdial · AI-generated fictional calls for personal reflection · For adults 18+</small>

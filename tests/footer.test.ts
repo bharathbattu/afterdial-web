@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { Footer } from '../src/components/Footer'
 import { SOCIAL } from '../src/config/site'
 
-test('footer keeps legal and support links, and only shows configured social profiles', () => {
+test('footer keeps overview, legal and support links, and only shows configured social profiles', () => {
   const original = { ...SOCIAL }
   const render = () => renderToStaticMarkup(createElement(Footer))
   try {
@@ -15,7 +15,8 @@ test('footer keeps legal and support links, and only shows configured social pro
       assert.doesNotMatch(html, /Instagram|TikTok/)
       assert.match(html, /href="\/privacy"/)
       assert.match(html, /href="\/terms"/)
-      assert.ok(html.includes('href="mailto:bk9761790@gmail.com"'))
+      assert.ok(html.includes('href="/overview">Overview</a>'))
+      assert.ok(html.includes('href="/support">Support</a>'))
     }
     SOCIAL.Instagram = 'https://www.instagram.com/test_profile/'
     SOCIAL.TikTok = 'https://www.tiktok.com/@test_profile'

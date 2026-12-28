@@ -1,0 +1,96 @@
+@view-transition { navigation:auto; }
+.document { --measure:680px; }
+.document main { padding:calc(var(--bar) + 2 * var(--gutter)) 22px 84px; color:var(--color-slate);
+  line-height:1.68; overflow-wrap:anywhere; text-wrap:pretty; }
+.document main > * { max-width:var(--measure); margin-inline:auto; }
+.document main a:not(.nav-card,.contents a) { color:var(--color-focus); text-decoration:underline; text-underline-offset:3px; }
+.doc-tabs { display:grid; grid-template-columns:repeat(4,1fr); padding:4px; background:#e9ebef;
+  border-radius:28px; color:var(--color-muted); font-size:14px; font-weight:560; }
+.doc-tabs a { text-align:center; min-width:96px; padding:9px; border-radius:22px; }
+.doc-tabs a:hover,.contents a:hover { color:var(--color-focus); }
+.doc-tabs [aria-current] { position:relative; isolation:isolate; color:var(--color-obsidian); }
+.doc-tabs [aria-current]::before { content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit;
+  background:white; box-shadow:var(--shadow-control);
+  view-transition-name:current-page; }
+::view-transition-group(current-page) { animation-duration:.4s; animation-timing-function:var(--ease-spring); }
+.doc-intro { text-align:center; padding:66px 0 74px; }
+.doc-intro::before { content:""; position:absolute; inset:0 0 auto; height:450px; z-index:-1;
+  background:linear-gradient(#fafafa 20%,#fafafaad 72%,#fafafa),url('/artwork/mountain-footer.png') center bottom / max(100%,980px) auto no-repeat;
+  opacity:.45; }
+.doc-intro h1 { color:var(--color-obsidian); font:italic 440 clamp(46px,7vw,86px)/1.02 var(--font-serif);
+  letter-spacing:-.05em; margin:24px 0 14px; }
+.hero-lead { max-width:590px; margin:auto; font-size:18px; line-height:1.58; text-wrap:balance; }
+.meta-line { margin-top:10px; color:var(--color-muted); font-size:14px; }
+.revision,.badge { display:inline-block; font-size:13px; font-weight:550; border:1px solid var(--color-line);
+  background:#ffffffc9; border-radius:20px; padding:5px 13px; }
+.revision,.badge-row { margin-top:22px; }
+.badge-row { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; max-width:540px; margin-inline:auto; }
+.chapter,.nav-card { border-top:1px solid var(--color-line); padding:36px 0 44px; }
+.document .nowrap { white-space:nowrap; }
+.chapter { scroll-margin-top:12px; }
+.chapter h2,.nav-card-title { font-size:clamp(24px,2.4vw,30px); line-height:1.2; color:var(--color-obsidian);
+  font-weight:660; letter-spacing:-.039em; }
+.chapter h3 { font-weight:620; font-size:18px; line-height:1.4; margin-top:28px; }
+.chapter p,.chapter ul,.chapter .callout,.table-wrap { margin-top:16px; }
+.chapter ul { list-style:disc; padding-left:22px; }
+.chapter li + li { margin-top:12px; }
+.chapter li::marker { color:#5685c4; }
+.chapter strong { font-weight:620; }
+.chapter code { font-size:.9em; }
+.callout { background:#ebf2fc; border-left:3px solid var(--color-horizon); padding:18px 22px; }
+.chapter table { font-size:14px; line-height:1.55; table-layout:fixed; width:100%; }
+.chapter th,.chapter td { text-align:left; padding:14px 10px; border-bottom:1px solid var(--color-line); vertical-align:top; }
+.chapter th { background:#edf2f9; }
+.chapter th:first-child { width:24%; }
+.contents { display:flex; flex-direction:column; align-items:start; gap:7px; font-size:14px;
+  padding-bottom:22px; color:var(--color-muted); }
+.contents strong { font-size:15px; color:var(--color-obsidian); margin-bottom:6px; }
+.contents a { border-left:2px solid transparent; padding:3px 12px; }
+.contents [aria-current] { color:var(--color-focus); border-color:var(--color-horizon); }
+@media(min-width:1180px) {
+  .reading { display:grid; grid-template-columns:0 100%; align-items:start; }
+  .contents { position:sticky; top:calc(var(--bar) + 38px); width:204px; margin-left:-238px; }
+}
+@media(max-width:1179px) {
+  .contents { flex-direction:row; flex-wrap:wrap; gap:6px; }
+  .contents strong { width:100%; }
+  .contents a { border:1px solid var(--color-line); border-radius:20px; padding:6px 11px; background:white; font-size:13px; }
+}
+.nav-card { display:flex; align-items:center; justify-content:space-between; gap:20px; padding-block:28px; }
+.nav-card-desc { margin-top:8px; max-width:455px; }
+.nav-card-cta { font-size:14px; font-weight:550; color:var(--color-focus); flex:none; }
+.nav-card:hover .nav-card-title { color:var(--color-focus); }
+#copy { background:var(--color-midnight); color:white; font-weight:550; font-size:14px;
+  min-height:44px; width:128px; border-radius:24px; }
+#copy:hover { background:#232b39; }
+.chapter p:has(#copy) { display:flex; align-items:center; flex-wrap:wrap; gap:14px; }
+@media(max-width:760px) {
+  html:has(.document) { --bar:118px; }
+  .document .page-header .wrap { flex-direction:column; justify-content:center; gap:10px; }
+  .doc-tabs { width:100%; max-width:400px; font-size:13px; }
+  .doc-tabs a { min-width:0; padding:9px 0; }
+  .doc-intro { padding:38px 0 44px; }
+  .doc-intro h1 { margin:16px 0 10px; }
+  .hero-lead { font-size:16px; }
+  .nav-card { flex-direction:column; align-items:start; gap:12px; }
+  .chapter { padding-block:28px 34px; }
+  .chapter table,.chapter tbody,.chapter td,.chapter tr { display:block; }
+  .chapter thead { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+  .chapter td { padding:3px 0; border:0; }
+  .chapter td:nth-child(2)::before { content:"Role · "; font-weight:650; }
+  .chapter td:last-child::before { content:"Data · "; font-weight:650; }
+  .chapter tr { padding-block:14px; border-top:1px solid var(--color-line); }
+  .chapter td:first-child { font-size:16px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) { animation:none!important; }
+}
+@media print {
+  .document { background:white; }
+  .document main { padding:0; font-size:11pt; color:black; }
+  .document .page-header,.document .footer,.contents,.doc-intro::before,#copy { display:none; }
+  .doc-intro,.chapter { padding-block:14px; }
+  .doc-intro h1 { font-size:36pt; }
+  .chapter :is(h2,h3) { break-after:avoid; }
+  .chapter :is(li,tr,.callout) { break-inside:avoid; }
+}

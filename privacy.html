@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#FAFAFA" />
+    <link rel="preload" href="/src/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/fonts/newsreader-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <title>Privacy Policy &mdash; Afterdial</title>
+    <meta name="description" content="Privacy Policy for Afterdial: Future Self AI Call: own-face 18+ consent, synthetic AI voice without mic access, 30-day retention, third-party processors, and account deletion." />
+    <meta property="og:title" content="Privacy Policy &mdash; Afterdial" />
+    <meta property="og:description" content="Privacy Policy for Afterdial: Future Self AI Call: own-face 18+ consent, synthetic AI voice without mic access, 30-day retention, third-party processors, and account deletion." />
+    <!--document-meta-->
+    <link rel="stylesheet" href="/src/styles/theme.css" />
+    <link rel="stylesheet" href="/src/styles/documents.css" />
+    <script type="module" src="/src/documents.ts"></script>
+  </head>
+  <body class="document">
+    <!--document-header-->
+    <main>
+      <section class="doc-intro">
+        <p class="eyebrow">Afterdial &middot; privacy</p>
+        <h1>Privacy Policy</h1>
+        <p class="hero-lead">
+          This Privacy Policy explains what information Afterdial: Future Self AI Call collects, how simulated Future Self
+          video calls are created, which third-party processors we use, and how you control or delete your data.
+        </p>
+        <p class="revision">Last updated &middot; Not specified</p>
+        <p class="meta-line">Effective Date: December 7, 2026 &middot; Contact: <a href="mailto:bk9761790@gmail.com">bk9761790@gmail.com</a></p>
+      </section>
+
+      <div class="reading">
+        <nav class="contents" aria-label="On this page">
+          <strong>On this page</strong>
+          <a href="#consent">Eligibility & consent</a>
+          <a href="#collection">Data collection</a>
+          <a href="#voice">Microphone & voice</a>
+          <a href="#retention">Storage & retention</a>
+          <a href="#processors">AI & service providers</a>
+          <a href="#controls">Deletion & billing</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <article>
+          <section class="chapter" id="consent">
+            <h2>1. Eligibility &amp; <span class="nowrap">Own-Face</span> Consent (18+)</h2>
+            <p>
+              Afterdial is strictly for <strong>adults aged 18 and older</strong>. Before uploading a photo
+              or creating a Future Self video call (ages <strong>50</strong>, <strong>70</strong>, or <strong>90</strong>),
+              you must confirm our explicit adult own-face consent (<code>own-face-v1</code>).
+            </p>
+            <ul>
+              <li>You may only upload a clear, front-facing photo of <strong>your own face</strong>.</li>
+              <li>Uploading photos of minors, celebrities, or any other person without lawful authority is strictly prohibited.</li>
+              <li>Our server validates that each uploaded photo contains a single front-facing face and strips EXIF/location metadata before storage.</li>
+            </ul>
+          </section>
+
+          <section class="chapter" id="collection">
+            <h2>2. Information We Collect</h2>
+            <ul>
+              <li><strong>Account &amp; authentication data:</strong> Your account identifier and sign-in metadata from Sign in with Apple, Google Sign-In, or email verification managed through Supabase Auth.</li>
+              <li><strong>Selfie image:</strong> The single-face photo you choose or capture to generate your fictional older-self portrait.</li>
+              <li><strong>Your Story setup details:</strong> Your chosen nickname, personal goal, daily habit, preferred tone (<code>warm</code>, <code>direct</code>, or <code>playful</code>), optional latest update, target age (<code>50</code>, <code>70</code>, or <code>90</code>), and voice preference (<code>Male</code> or <code>Female</code>).</li>
+              <li><strong>Consent &amp; safety records:</strong> Timestamped acceptance of consent version <code>own-face-v1</code> and any issue reports you choose to submit for a call.</li>
+              <li><strong>Generated call media:</strong> Your generated older-self portrait, speaking avatar video, share copy, and aligned captions/subtitles.</li>
+              <li><strong>Notification tokens (optional):</strong> An Expo / Apple APNs push token (or Android FCM token) if you grant notification permission so we can alert you when a call is ready.</li>
+              <li><strong>Subscription status records:</strong> Store-verified subscription entitlements, transaction identifiers, and hashed store bindings used to verify Weekly or Monthly access without storing payment card numbers.</li>
+            </ul>
+          </section>
+
+          <section class="chapter" id="voice">
+            <h2>3. Zero Microphone Access &amp; No Voice Cloning</h2>
+            <div class="callout callout--ok">
+              <strong>Afterdial never requests microphone permissions and never records or clones your voice.</strong>
+            </div>
+            <p>
+              All Future Self call audio uses built-in synthetic AI voices only (<code>Male</code> or <code>Female</code>).
+              We do not collect voiceprints, microphone recordings, or audio samples from you.
+            </p>
+          </section>
+
+          <section class="chapter" id="retention">
+            <h2>4. How We Store &amp; Retain Your Data</h2>
+            <p>
+              Selfies, intermediate generation assets, and completed call videos are stored in <strong>private storage</strong>
+              scoped to your signed-in account and accessed only through short-lived, time-limited signed URLs.
+            </p>
+            <ul>
+              <li><strong>Validated selfies:</strong> Retained for <strong>up to 30 days</strong> unless you delete your account or clear/replace your data earlier. Unvalidated or abandoned uploads are swept and purged automatically.</li>
+              <li><strong>Completed calls &amp; media:</strong> Retained in your Call Inbox for <strong>up to 30 days</strong> unless you delete individual calls or delete your account earlier.</li>
+              <li><strong>On-device storage:</strong> Active authentication tokens and your pending setup draft remain in encrypted device storage on iOS and Android until you sign out, clear your story, or delete your account.</li>
+            </ul>
+          </section>
+
+          <section class="chapter" id="processors">
+            <h2>5. Third-Party Service Providers &amp; AI Processing</h2>
+            <p>
+              Afterdial does not sell your personal information or share your selfie with advertisers. When you request
+              a Future Self video call after granting adult own-face consent, we send your selfie and story inputs to
+              <strong>Replicate</strong>. <strong>Google Gemini</strong> writes the script,
+              <strong>Google Nano Banana</strong> creates your portrait, and <strong>Pruna AI P-Video</strong>
+              generates the talking avatar video and built-in synthetic voice.
+            </p>
+            <p>
+              We transmit only the inputs required for each generation step: your validated selfie image (or generated
+              older-self portrait) via short-lived, time-limited signed URLs, together with your sanitized story inputs
+              (nickname, personal goal, daily habit, preferred tone, optional latest update, target age, and voice
+              preference). We share only the data necessary to operate the app with the following service providers:
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Processor</th>
+                    <th>Role in Afterdial</th>
+                    <th>Data Processed</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Supabase</strong></td>
+                    <td>Authentication, PostgreSQL database, and private object storage</td>
+                    <td>Account identity, consent records, story inputs, selfies, generated media, push tokens, subscription status</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Replicate</strong></td>
+                    <td>Third-party AI hosting and inference platform orchestrating the Future Self generation models below</td>
+                    <td>Validated selfie image and generated older-self portrait (via time-limited signed URLs), and sanitized story inputs (nickname, personal goal, daily habit, preferred tone, optional latest update, target age, and voice preference)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Google Gemini</strong> (via Replicate)</td>
+                    <td>Writes the personalized Future Self call script (<code>google/gemini-3-pro</code>)</td>
+                    <td>Sanitized story inputs (nickname, personal goal, daily habit, preferred tone, optional latest update, and target age)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Google Nano Banana</strong> (via Replicate)</td>
+                    <td>Creates your fictional older-self portrait (<code>google/nano-banana-2.1</code>)</td>
+                    <td>Your validated selfie image (via time-limited signed URL) and target age (<code>50</code>, <code>70</code>, or <code>90</code>)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Pruna AI P-Video</strong> (via Replicate)</td>
+                    <td>Generates the talking avatar video and built-in synthetic AI voice (<code>prunaai/p-video-2-pro-avatar</code>)</td>
+                    <td>Generated older-self portrait (via time-limited signed URL), generated script text, target age, preferred tone, and voice preference (<code>Male</code> or <code>Female</code>)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Expo / Apple APNs</strong> (and Google FCM)</td>
+                    <td>Push notification delivery when a call is ready</td>
+                    <td>Device push token and call-ready alert metadata</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Superwall</strong></td>
+                    <td>In-app paywall presentation and subscription offer configuration</td>
+                    <td>App configuration, paywall display state, and anonymous/account entitlement events</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Apple App Store / Google Play</strong></td>
+                    <td>Native subscription billing, renewals, cancellations, and purchase restoration</td>
+                    <td>Store receipt/transaction verification data (Afterdial never receives your payment card details)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="chapter" id="controls">
+            <h2>6. Your Controls, Deletion &amp; Subscriptions</h2>
+            <ul>
+              <li><strong>Delete individual calls:</strong> Open <strong>Call Inbox</strong> in the app and delete any completed call at any time.</li>
+              <li><strong>Clear your saved story:</strong> Open <strong>Privacy &amp; Help &rarr; Your story &rarr; Clear saved story</strong> to remove your saved setup story fields.</li>
+              <li><strong>Permanent account &amp; data deletion:</strong> Open <strong>Privacy &amp; Help &rarr; Delete account and data</strong> to permanently delete your profile, saved selfie, setup story, consent records, call history, generated media, push tokens, and server-side store bindings (and revoke Sign in with Apple authorization tokens when applicable).</li>
+            </ul>
+            <div class="callout callout--warn">
+              <strong>Important:</strong> Deleting your Afterdial account permanently deletes your app data, but it does
+              <strong>not</strong> automatically cancel an active Apple App Store or Google Play subscription. Cancel or
+              manage auto-renewal directly in your App Store or Google Play subscription settings.
+            </div>
+          </section>
+
+          <section class="chapter" id="contact">
+            <h2>7. Contact Us</h2>
+            <p>
+              For privacy questions, data inquiries, or deletion assistance if you cannot access the app, email
+              <a href="mailto:bk9761790@gmail.com">bk9761790@gmail.com</a>.
+            </p>
+          </section>
+        </article>
+      </div>
+    </main>
+    <!--document-footer-->
+  </body>
+</html>
