@@ -41,6 +41,10 @@ try {
     assert.equal(await page.locator('meta[name="apple-itunes-app"]').count(),live?1:0)
     assert.equal(await page.getByRole('button',{name:'Age 50'}).count(),0)
     assert.equal(await page.locator('.portal figcaption').count(),0)
+    const privacyLink=page.locator('.privacy a')
+    assert.equal(await privacyLink.count(),1)
+    assert.equal(await privacyLink.getAttribute('href'),'/privacy')
+    assert.equal((await privacyLink.innerText()).trim(),'Read our Privacy Policy')
     await snap('hero')
     for (const area of ['hero','final']) {
       const block=page.locator('#'+area+'-cta')

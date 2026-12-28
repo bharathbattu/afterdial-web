@@ -2,14 +2,6 @@
 @import "./portal.css";
 @import "./story.css";
 
-.trust-links { display:flex; flex-wrap:wrap; align-items:center; gap:16px; font-size:14px; margin-top:26px; }
-.trust-links .text-link { margin:0; }
-@media(max-width:1100px) {
-  .trust-links { display:grid; grid-template-columns:repeat(3,max-content); gap:12px 22px; }
-  .trust-links .text-link { grid-column:1/-1; justify-self:start; }
-}
-.trust-links a:hover { color:var(--color-focus); }
-
 /* Both faces are preloaded. Avoid a late reflow if either misses first paint. */
 @font-face {
   font-family: Inter;
