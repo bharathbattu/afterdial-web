@@ -70,13 +70,16 @@ export function CallPreview({ hero = false }: { hero?: boolean }) {
   return <div ref={panel} className={hero ? 'call-preview' : 'clip-preview'}
     onClickCapture={event => { keyboardAction.current = event.detail === 0 }}
     id={hero ? 'sample' : undefined} data-playing={active || busy} data-stage={stage}>
-    {hero && <div className="island" aria-hidden="true" />}
+    {hero && <>
+      <div className="hardware" aria-hidden="true"><i /><i /><i /><i /></div>
+      <div className="island" aria-hidden="true" />
+    </>}
     <div className="screen">
       <Photo asset={media.poster} eager={hero} alt="Prashu’s AI-generated portrait at age 70"
         sizes="(max-width: 760px) 275px, 330px" className="poster" />
       <video ref={video} playsInline muted={muted} preload="none"
         aria-label="Prashu’s sample AI video call at age 70"
-        onPlaying={() => setStage('playing')}
+        onPlaying={() => { syncCaption(); setStage('playing') }}
         onPause={e => { if (!e.currentTarget.ended && !e.currentTarget.error) setStage('paused') }}
         onEnded={() => setStage('ended')} onError={failed} onTimeUpdate={syncCaption}>
         {(active || busy) && <track kind="captions" srcLang="en" label="English" src={media.captions} />}
@@ -100,7 +103,7 @@ export function CallPreview({ hero = false }: { hero?: boolean }) {
       {!hero && stage === 'incoming' && <button className="clip-play" onClick={play} aria-label="Play sample video">
         <Play fill="currentColor" />
       </button>}
-      {busy && <div className="end-screen" role="status">Opening sample…</div>}
+      {busy && <div className="end-screen opening-sample" role="status">Opening sample…</div>}
       {active && <>
         {captions && caption && <div className="caption"><span key={caption}>{caption}</span></div>}
         <div className="player-controls">

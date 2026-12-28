@@ -1,8 +1,9 @@
+import { useEffect } from 'react'
 import { ArrowUpRight, LockKeyhole, ShieldCheck, Trash2, Video } from 'lucide-react'
 import { APP_LIVE } from './config/site'
 import { Footer } from './components/Footer'
 import { StickyDownloadBar } from './components/Conversion'
-import { Hero } from './components/Hero'
+import { Header, Hero } from './components/Hero'
 import { DownloadCTA } from './components/DownloadCTA'
 import { AgeComparison, FutureMessage, ReplayAndShare } from './components/Story'
 
@@ -31,7 +32,29 @@ function PrivacySection() {
 }
 
 export function App({ ages }: { ages: number[] }) {
+  useEffect(() => {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    // Keep prerendered content visible without JS and reveal each group just once.
+    const groups = document.querySelectorAll<HTMLElement>(
+      '.section-copy, .portraits, .message .wrap, .share-demo, .privacy-row, .final-icon, .final h2, .final .conversion'
+    )
+    const observer = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue
+        target.setAttribute('data-reveal', 'entered')
+        observer.unobserve(target)
+      }
+    })
+    for (const group of groups) {
+      if (group.getBoundingClientRect().top < innerHeight) continue
+      group.dataset.reveal = 'waiting'
+      observer.observe(group)
+    }
+    return () => observer.disconnect()
+  }, [])
+
   return <>
+    <Header />
     <main>
       <Hero />
       <AgeComparison ages={ages} />

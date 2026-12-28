@@ -15,6 +15,12 @@ try {
     page.setDefaultTimeout(5500)
     let videos=0, submissions=0
     const problems=[]
+    await page.addInitScript(()=>{
+      window.shifts=[]
+      new PerformanceObserver(list=>{
+        for(const entry of list.getEntries()) if(!entry.hadRecentInput) window.shifts.push(entry.value)
+      }).observe({type:'layout-shift',buffered:true})
+    })
     page.on('pageerror', err=>problems.push(err.message))
     page.on('console', msg=>{if(msg.text().includes('Minified React error')) problems.push(msg.text())})
     page.on('request', req=>{if(req.url().includes('.mp4')) videos++})
@@ -30,6 +36,7 @@ try {
     const stage=async value=>page.locator('#sample[data-stage="'+value+'"]').waitFor()
     await page.goto('http://127.0.0.1:4182/')
     await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].filter(i=>i.loading==='eager').map(i=>i.decode()))})
+    assert.equal(await page.evaluate(()=>document.getAnimations().length),0,'Motion enabled under reduced motion')
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width)
     assert.equal(await page.locator('meta[name="apple-itunes-app"]').count(),live?1:0)
     assert.equal(await page.getByRole('button',{name:'Age 50'}).count(),0)
@@ -63,6 +70,7 @@ try {
       }
     }
     await page.locator('#get').evaluate(el=>el.scrollIntoView({block:'center'}))
+    await page.locator('.page-header[data-scrolled]').waitFor()
     await snap('final')
     await page.evaluate(()=>window.scrollTo(0,0))
     const sample=page.locator('#sample')
@@ -121,6 +129,10 @@ try {
     await button('Pause call').click()
     await snap('card',page.locator('.challenge'))
     await button('Video').click()
+    const indicator=await page.locator('.share-demo .toggle span').boundingBox()
+    const selected=await button('Video').boundingBox()
+    assert.equal(indicator.x,selected.x)
+    assert.equal(indicator.width,selected.width)
     await checkLayout('video tab')
     await button('Play sample video').click()
     await page.locator('.clip-preview[data-stage="playing"]').waitFor()
@@ -157,6 +169,7 @@ try {
       await checkLayout('signup success')
       assert.equal(submissions,2)
     }
+    assert.deepEqual(await page.evaluate(()=>window.shifts),[],'Unexpected layout shift')
     assert.deepEqual(problems,[])
     console.log(prefix,width,'passed, no page errors')
     await page.close()

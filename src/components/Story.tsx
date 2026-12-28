@@ -5,16 +5,31 @@ import { quote } from '../config/transcript'
 import { CallPreview, playSample } from './CallPreview'
 import { Photo, Signal } from './Shared'
 
+function Segments<T extends string | number>({ label, options, value, onChange }: {
+  label: string
+  options: T[]
+  value: T
+  onChange: (option: T) => void
+}) {
+  return <div className="toggle" role="group" aria-label={label}>
+    <span aria-hidden="true" style={{
+      width: 100 / options.length + '%',
+      transform: `translateX(${options.indexOf(value) * 100}%)`,
+    }} />
+    {options.map(option => <button key={option} aria-pressed={option === value} onClick={() => onChange(option)}>
+      {typeof option === 'number' ? 'Age ' : ''}{option}
+    </button>)}
+  </div>
+}
+
 export function AgeComparison({ ages }: { ages: number[] }) {
-  const [age, setAge] = useState(70)
+  const [age, setAge] = useState(ages.includes(70) ? 70 : ages[0])
   return <section className="wrap section split comparison" id="how">
     <div className="section-copy">
       <h2>How far ahead<br /><em>would you like to go?</em></h2>
       <p>Choose 50, 70, or 90. Take one selfie and share what’s happening in your life right now.</p>
       <p>Afterdial imagines you at that age and turns your story into a personal video message.</p>
-      {ages.length > 1 && <div className="toggle" role="group" aria-label="Preview an age">
-        {ages.map(a => <button key={a} aria-pressed={a === age} onClick={() => setAge(a)}>Age {a}</button>)}
-      </div>}
+      {ages.length > 1 && <Segments label="Preview an age" options={ages} value={age} onChange={setAge} />}
     </div>
     <div className="portraits">
       <figure>
@@ -41,19 +56,19 @@ export function FutureMessage() {
     else playSample(audio.current!, () => setState('error'))
   }
   return <section className="message section text-center relative isolate">
-    <img src={media.mountains.mist} loading="lazy" alt="" className="mist" />
+    <img src={media.mountains.mist} width="600" height="260" loading="lazy" alt="" className="mist" />
     <div className="wrap">
       <h2>It’s what they say<br /><em>that stays with you.</em></h2>
       <p className="story-intro">Prashu shared his love of games and his dream of a happy life with family and friends.</p>
-      <blockquote>“{quote}”</blockquote>
+      <blockquote><span>“</span>{quote}<span>”</span></blockquote>
       <div className="eyebrow">Prashu at 70 · AI-generated</div>
       <audio ref={audio} preload="none" onPlaying={() => setState('playing')}
         onPause={() => setState('idle')} onEnded={() => setState('idle')} />
       <button type="button" className="listen inline-flex items-center gap-3" onClick={toggle} data-playing={playing}>
         {playing ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" />}
-        <span className="listen-label">{playing ? 'Pause call' : 'Hear the call'}</span> <Signal />
+        <span key={state} className="listen-label">{playing ? 'Pause call' : 'Hear the call'}</span> <Signal />
       </button>
-      {state === 'error' && <p role="status">Audio unavailable. Please try again.</p>}
+      <p role="status" className="audio-status">{state === 'error' && 'Audio unavailable. Please try again.'}</p>
     </div>
   </section>
 }
@@ -80,7 +95,8 @@ function ChallengeCard() {
 }
 
 export function ReplayAndShare() {
-  const [card, setCard] = useState(true)
+  const [format, setFormat] = useState('Card')
+  const card = format === 'Card'
   return <section className="wrap section split sharing">
     <div className="section-copy">
       <h2>Some calls are<br />worth <em>hearing again.</em></h2>
@@ -90,10 +106,7 @@ export function ReplayAndShare() {
     </div>
     <div className="share-demo text-center">
       <h3>Future Self Challenge</h3>
-      <div role="group" aria-label="Sharing format" className="toggle">
-        <button onClick={() => setCard(true)} aria-pressed={card}>Card</button>
-        <button onClick={() => setCard(false)} aria-pressed={!card}>Video</button>
-      </div>
+      <Segments label="Sharing format" options={['Card', 'Video']} value={format} onChange={setFormat} />
       <div className="share-frame">{card ? <ChallengeCard /> : <CallPreview />}</div>
       <p className="fine" aria-live="polite">
         <span key={card ? 'card' : 'video'}>{card ? 'Share the card without audio.' : 'Export the full 9:16 video with audio.'}</span>
