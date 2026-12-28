@@ -34,7 +34,7 @@ function documentLayout(html: string, page: string, base: string) {
 
 export default defineConfig(async ({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
-  const base = new URL(env.SITE_URL || env.CF_PAGES_URL || 'https://afterdial-web.pages.dev').origin
+  const base = new URL(env.SITE_URL || 'https://afterdial-web.pages.dev').origin
   const ages = Object.keys(agePortraits).filter(age => existsSync('public' + agePortraits[+age]))
   const generated = new Map([[media.captions, webVTT()]])
   if (APP_LIVE) {

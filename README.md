@@ -12,7 +12,7 @@ A static, pre-rendered Vite, React, TypeScript and Tailwind site with one Cloudf
 ## Cloudflare Pages
 
 1. Set the build command to `npm run build` and the output to `dist`. Deploy from the project root so Pages can discover `functions/api/waitlist.ts`. Keep raw assets and QA captures private.
-2. Set `SITE_URL` to the public HTTPS origin for canonical and social links. It defaults to `CF_PAGES_URL`, then `https://afterdial-web.pages.dev`.
+2. Set `SITE_URL` to override the default public origin `https://afterdial-web.pages.dev` for canonical and social links.
 3. In the Pages dashboard, open Settings → Bindings → Add → KV namespace. Name the binding `WAITLIST_KV`, select a private namespace, and redeploy. Use a separate namespace for previews. Only `/api/waitlist` invokes the function. Consider rate limiting that path before promoting the link.
 4. POST JSON `{"email":"person@example.org"}` to `/api/waitlist` (1,024 bytes maximum). The function trims and lowercases the email, then stores `{ email, createdAt }` under `waitlist:<email>`. Both keys and values contain personal data. An existing record returns 200 without a rewrite. KV is eventually consistent, so simultaneous requests can race. A missing or unavailable binding returns 503. The function only collects addresses. Arrange the launch email separately and delete the list when it is no longer needed. Align the privacy notice with this collection before public signup.
 5. To use a different provider, change `WAITLIST_ENDPOINT` in `src/config/site.ts`. The endpoint should accept JSON, support the site's origin, and return a successful HTTP status only after storage. The form handles 204 and JSON success responses.
