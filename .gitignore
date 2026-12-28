@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.qa/
+.playwright/
+.playwright-mcp/
+playwright-report/
+playwright/.cache/
+blob-report/
+test-results/
+coverage/
+*.log
+*.trace.zip
+assets-raw/
+.env*
+.dev.vars*
+.wrangler/
+*.tsbuildinfo

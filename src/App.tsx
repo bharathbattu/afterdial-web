@@ -1,0 +1,46 @@
+import { ArrowUpRight, LockKeyhole, ShieldCheck, Trash2, Video } from 'lucide-react'
+import { APP_LIVE } from './config/site'
+import { Footer } from './components/Footer'
+import { StickyDownloadBar } from './components/Conversion'
+import { Hero } from './components/Hero'
+import { DownloadCTA } from './components/DownloadCTA'
+import { AgeComparison, FutureMessage, ReplayAndShare } from './components/Story'
+
+const privacyRows = [
+  [LockKeyhole, 'Private storage', 'Your selfie and calls are stored privately, with access restricted to your signed‑in account.'],
+  [Video, 'Clearly labeled AI', 'Calls are AI-generated fiction for personal reflection. They can’t predict your future.'],
+  [ShieldCheck, 'Built-in safeguards', 'Crisis safeguards are built in. You can report a call through the in‑app form.'],
+  [Trash2, 'Control over your data', 'Delete individual calls in the app, or permanently delete your account and data after confirming.'],
+] as const
+
+function PrivacySection() {
+  return <section className="privacy">
+    <div className="wrap section split">
+      <div className="section-copy">
+        <h2>Your face.<br />Your story.<br /><em>Your choice.</em></h2>
+        <a className="text-link" href="/privacy">Read our Privacy Policy <ArrowUpRight size={16} /></a>
+      </div>
+      <dl>
+        {privacyRows.map(([Icon, label, text]) => <div className="privacy-row" key={label}>
+          <dt><Icon strokeWidth={1.6} />{label}</dt>
+          <dd>{text}</dd>
+        </div>)}
+      </dl>
+    </div>
+  </section>
+}
+
+export function App({ ages }: { ages: number[] }) {
+  return <>
+    <main>
+      <Hero />
+      <AgeComparison ages={ages} />
+      <FutureMessage />
+      <ReplayAndShare />
+      <PrivacySection />
+      <DownloadCTA />
+    </main>
+    <Footer />
+    {APP_LIVE && <StickyDownloadBar />}
+  </>
+}
